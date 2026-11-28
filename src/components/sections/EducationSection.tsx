@@ -6,7 +6,11 @@ import { EDUCATION } from "@/data/education";
 
 export function EducationSection({ showHeading = true }: { showHeading?: boolean }) {
   return (
-    <Section id="education" labelledBy={showHeading ? "education-heading" : undefined}>
+    <Section
+      id="education"
+      labelledBy={showHeading ? "education-heading" : undefined}
+      className={showHeading ? undefined : "pt-3 pb-14 sm:pt-4 sm:pb-18"}
+    >
       <Container>
         {showHeading && (
           <div className="mb-10 pb-2 text-center">

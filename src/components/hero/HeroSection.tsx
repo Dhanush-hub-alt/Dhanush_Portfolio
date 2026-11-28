@@ -117,14 +117,24 @@ export function HeroSection() {
               initial={prefersReducedMotion ? false : { y: 8 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.35, delay: 0.12 }}
-              className="flex flex-wrap items-center gap-2.5 pt-1"
+              className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center"
             >
-              <ButtonLink href="/#projects" variant="primary" size="lg" className="min-h-[44px]">
+              <ButtonLink
+                href="/#projects"
+                variant="primary"
+                size="lg"
+                className="col-span-2 min-h-[44px] w-full lg:w-auto"
+              >
                 <span>Explore My Work</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
 
-              <ButtonLink href="/resume" variant="outline" size="lg" className="min-h-[44px]">
+              <ButtonLink
+                href="/resume"
+                variant="outline"
+                size="lg"
+                className="min-h-[44px] w-full lg:w-auto"
+              >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>View Resume</span>
               </ButtonLink>
@@ -134,20 +144,25 @@ export function HeroSection() {
                 download={PROFILE.resumeFileName}
                 variant="outline"
                 size="lg"
-                className="min-h-[44px]"
+                className="min-h-[44px] w-full lg:w-auto"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download Resume</span>
               </ButtonLink>
 
-              <ButtonLink href="/contact" variant="ghost" size="lg" className="min-h-[44px]">
+              <ButtonLink
+                href="/contact"
+                variant="outline"
+                size="lg"
+                className="min-h-[44px] w-full lg:w-auto"
+              >
                 <span>Connect With Me</span>
               </ButtonLink>
 
               <button
                 type="button"
                 onClick={() => setRecruiterViewOpen(true)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--accent)] xl:hidden cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--accent)] lg:hidden cursor-pointer"
               >
                 <Briefcase className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Recruiter View</span>

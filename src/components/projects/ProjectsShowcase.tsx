@@ -24,7 +24,11 @@ export function ProjectsShowcase({
   const carSystem = PROJECTS[1]!;
 
   return (
-    <Section id="projects" labelledBy={showHeading ? "projects-heading" : undefined}>
+    <Section
+      id="projects"
+      labelledBy={showHeading ? "projects-heading" : undefined}
+      className={showHeading ? undefined : "pt-3 pb-14 sm:pt-4 sm:pb-18"}
+    >
       <Container>
         {showHeading && (
           <SectionHeading

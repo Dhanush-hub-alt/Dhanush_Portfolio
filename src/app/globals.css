@@ -89,6 +89,33 @@ html {
   }
 }
 
+/* Hide visible scrollbar on mobile & tablet viewports while preserving scroll */
+@media (max-width: 1023px) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -149,6 +176,15 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+/* Theme-aware transparent logo display */
+html[data-theme="dark"] .dk-logo-light-only {
+  display: none;
+}
+
+html[data-theme="light"] .dk-logo-dark-only {
+  display: none;
+}
+
 /* Navbar advanced hover sheen for primary CTA */
 .nav-cta-sheen {
   position: relative;
@@ -192,6 +228,20 @@ body {
   80% {
     transform: rotate(8deg) translateX(1px);
   }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, 14px, 0) scale(1.03);
+  }
+}
+
+.ambient-drift-slow {
+  animation: ambient-drift 18s ease-in-out infinite;
 }
 
 .nav-icon-shake-target {

@@ -17,37 +17,80 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="py-12 sm:py-16">
+      <section className="pt-6 pb-8 sm:pt-8 sm:pb-12">
         <Container>
-          <div className="mb-10 text-center">
+          <div className="mb-8 text-center">
             <Badge tone="crimson">About // {PROFILE.monogram}</Badge>
-            <h1 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
+            <h1
+              className="mx-auto mt-3 max-w-3xl font-display font-bold tracking-tight text-[var(--foreground)]"
+              style={{ fontSize: "clamp(1.5rem, 5.2vw, 3rem)", lineHeight: 1.1 }}
+            >
               About Dhanush Kumar B
             </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-              {PROFILE.bioShort}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/projects" variant="primary" size="md">
-                <span>Explore Projects</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="/resume" variant="outline" size="md">
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                <span>View Resume</span>
-              </ButtonLink>
-            </div>
           </div>
 
-          <div className="mx-auto max-w-md">
-            <ProfilePortrait variant="about" />
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <ProfilePortrait priority variant="about" shape="circle" />
+            </div>
+
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <p className="text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
+                {PROFILE.bioShort}
+              </p>
+
+              <div className="grid gap-3 text-left sm:grid-cols-2">
+                <div className="surface-card rounded-xl p-4">
+                  <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                    Current Program
+                  </p>
+                  <p className="mt-1 font-display text-sm font-semibold text-[var(--foreground)]">
+                    {PROFILE.degree}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                    {PROFILE.institution} ({PROFILE.educationDuration})
+                  </p>
+                </div>
+
+                <div className="surface-card rounded-xl p-4">
+                  <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                    Key Highlights
+                  </p>
+                  <p className="mt-1 font-display text-sm font-semibold text-[var(--foreground)]">
+                    NPTEL Top 1% (Java) • 600+ LeetCode
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+                    Internships at IIT Ropar &amp; Six Phrase EduTech Pvt. Ltd.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
+                {PROFILE.careerInterests.map((interest) => (
+                  <Badge key={interest} tone="neutral">
+                    {interest}
+                  </Badge>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-3 pt-1 lg:justify-start">
+                <ButtonLink href="/projects" variant="primary" size="md">
+                  <span>Explore Projects</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </ButtonLink>
+                <ButtonLink href="/resume" variant="outline" size="md">
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>View Resume</span>
+                </ButtonLink>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
       <AboutSection />
 
-      <Section labelledBy="philosophy-heading">
+      <Section labelledBy="philosophy-heading" className="pt-4 sm:pt-6">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-4">

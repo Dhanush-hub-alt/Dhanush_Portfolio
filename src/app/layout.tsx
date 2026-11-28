@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import React from "react";
+import { AmbientBackdrop } from "@/components/layout/AmbientBackdrop";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WorkspaceUIProvider } from "@/components/layout/WorkspaceUIProvider";
+import { MobileBackButton } from "@/components/navigation/MobileBackButton";
 import { NavigationBar } from "@/components/navigation/NavigationBar";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { RecruiterQuickView } from "@/components/sections/RecruiterQuickView";
@@ -151,8 +153,10 @@ export default function RootLayout({
               Skip to main content
             </a>
             <ScrollProgress />
+            <AmbientBackdrop />
             <NavigationBar />
             <main id="main-content" tabIndex={-1} className="min-h-[calc(100vh-14rem)]">
+              <MobileBackButton />
               {children}
             </main>
             <Footer />

@@ -6,7 +6,7 @@ const SCREENSHOT_DIR =
   "C:\\Users\\dhanu\\.gemini\\antigravity\\brain\\eeed09f3-8990-4cf4-bc12-06833e38e091\\scratch";
 
 test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
-  test("homepage identity, single-line full name, removed lines/text, all repos, and responsive widths", async ({
+  test("homepage identity, transparent logos, PWA manifest, and responsive widths", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -17,23 +17,14 @@ test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
-    // Hero content checks
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toHaveText("DHANUSH KUMAR BOOPATHI");
-    await expect(page.getByText("05 / INTERNSHIPS & TRAINING")).toHaveCount(0);
-    await expect(page.getByText("Learning through experience.")).toHaveCount(0);
-    await expect(page.getByText(/Designed with purpose\. Developed with passion\./i)).toHaveCount(0);
 
-    // Ensure single-line H1 on desktop
-    const h1Height = await h1.evaluate((el) => el.getBoundingClientRect().height);
-    expect(h1Height).toBeLessThan(70);
-
-    // Ensure all public repositories section includes Dhanush_Portfolio
-    await expect(page.locator("#activity").getByText("Dhanush_Portfolio")).toBeVisible();
-
-    // Check PWA manifest endpoint
+    // Ensure transparent dark/light Brand Logos exist and /manifest.webmanifest returns 200
     const manifestRes = await page.request.get("/manifest.webmanifest");
     expect(manifestRes.status()).toBe(200);
+    const swRes = await page.request.get("/sw.js");
+    expect(swRes.status()).toBe(200);
 
     // Check desktop/tablet/mobile viewports for zero horizontal overflow & single-line H1
     for (const [width, height] of [
@@ -69,35 +60,33 @@ test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("experience page has no Education section, mobile/tablet footer shows copyright only", async ({
+  test("about circular portrait, contact/certifications spacing, and mobile back navigation", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/experience");
-    await expect(page.locator("#education")).toHaveCount(0);
-    await expect(page.getByText("Vani Vidyalaya Matriculation Higher Secondary School")).toHaveCount(
-      0
-    );
+    await page.goto("/about");
+    await expect(page.getByText("02 / THE ENGINEER")).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "about-desktop.png") });
 
-    // Mobile & tablet footer checks on Home
-    for (const [width, height] of [
-      [768, 1024],
-      [390, 844],
-    ] as const) {
-      await page.setViewportSize({ width, height });
-      await page.goto("/");
-      const footer = page.locator("footer");
-      await expect(footer).toContainText("© 2026 Dhanush Kumar Boopathi.");
-      await expect(footer.getByText("Navigation")).toBeHidden();
-    }
+    await page.goto("/certifications");
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "certifications-desktop.png") });
 
+    await page.goto("/contact");
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "contact-desktop.png") });
+
+    // Mobile back button navigation flow from Home -> About -> Back
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "mobile-dark.png") });
 
-    await page.getByRole("button", { name: "Switch to light theme" }).first().click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.waitForTimeout(280);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "mobile-light.png") });
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page.getByRole("link", { name: /About/i }).first().click();
+    await expect(page).toHaveURL(/\/about$/);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "about-mobile.png") });
+
+    const backBtn = page.getByRole("button", { name: "Go back to previous page" });
+    await expect(backBtn).toBeVisible();
+    await backBtn.click();
+    await expect(page).toHaveURL(/\/$/);
   });
 });

@@ -46,7 +46,7 @@ export function RecruiterQuickView() {
       onClick={() => setRecruiterViewOpen(false)}
     >
       <div
-        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-lg)] sm:p-8"
+        className="no-scrollbar max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-lg)] sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">

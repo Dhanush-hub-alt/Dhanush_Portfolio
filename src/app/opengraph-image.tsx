@@ -12,9 +12,9 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   const logoBuffer = fs.readFileSync(
-    path.join(process.cwd(), "public/images/branding/dk-logo.jpg")
+    path.join(process.cwd(), "public/images/branding/dk-logo-dark.png")
   );
-  const logoSrc = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -39,19 +39,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <div
-              style={{
-                width: "64px",
-                height: "64px",
-                display: "flex",
-                borderRadius: "10px",
-                overflow: "hidden",
-                border: "2px solid #CE1212",
-                background: "#ECE8DC",
-              }}
-            >
-              <img src={logoSrc} width={64} height={64} alt="DK" style={{ objectFit: "cover" }} />
-            </div>
+            <img src={logoSrc} width={64} height={64} alt="DK" style={{ objectFit: "contain" }} />
             <span style={{ fontSize: "20px", letterSpacing: "0.2em", color: "#FF6868" }}>
               PORTFOLIO 2.0
             </span>
@@ -60,7 +48,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div style={{ fontSize: "74px", fontWeight: 700, lineHeight: 1.02 }}>
-            DHANUSH KUMAR B
+            DHANUSH KUMAR BOOPATHI
           </div>
           <div style={{ fontSize: "30px", color: "#EEEBDD" }}>
             Java • DSA • Full-Stack Development • Applied AI

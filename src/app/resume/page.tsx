@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ResumePage() {
   return (
     <>
-      <section className="py-12 sm:py-16">
+      <section className="pt-6 pb-4 sm:pt-8 sm:pb-6">
         <Container className="text-center">
           <Badge tone="crimson">Official Document</Badge>
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
@@ -26,7 +26,7 @@ export default function ResumePage() {
         </Container>
       </section>
 
-      <Section>
+      <Section className="pt-3 pb-14 sm:pt-4 sm:pb-18">
         <Container>
           <ResumeViewer />
         </Container>

@@ -11,9 +11,9 @@ export const contentType = "image/png";
 
 export default function Icon() {
   const logoBuffer = fs.readFileSync(
-    path.join(process.cwd(), "public/images/branding/dk-logo.jpg")
+    path.join(process.cwd(), "public/images/branding/dk-logo-light.png")
   );
-  const logoSrc = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
+  const logoSrc = `data:image/png;base64,${logoBuffer.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -24,12 +24,10 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ECE8DC",
-          borderRadius: "12px",
-          overflow: "hidden",
+          background: "transparent",
         }}
       >
-        <img src={logoSrc} width={64} height={64} alt="DK" style={{ objectFit: "cover" }} />
+        <img src={logoSrc} width={60} height={60} alt="DK" style={{ objectFit: "contain" }} />
       </div>
     ),
     { ...size }

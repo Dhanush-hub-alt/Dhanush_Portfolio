@@ -11,13 +11,21 @@ interface BrandLogoProps {
 export function BrandLogo({ href = "/", showText = true, className }: BrandLogoProps) {
   const inner = (
     <span className={cn("inline-flex items-center gap-3 group py-1", className)}>
-      <span className="nav-icon-shake-target relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#ECE8DC] transition-transform duration-300 group-hover:scale-105">
+      <span className="nav-icon-shake-target relative inline-flex h-10 w-10 shrink-0 items-center justify-center bg-transparent transition-transform duration-300 group-hover:scale-105">
         <Image
-          src="/images/branding/dk-logo.jpg"
+          src="/images/branding/dk-logo-dark.png"
           alt="DK Brand Logo"
           fill
           sizes="40px"
-          className="object-cover"
+          className="dk-logo-dark-only object-contain"
+          priority
+        />
+        <Image
+          src="/images/branding/dk-logo-light.png"
+          alt="DK Brand Logo"
+          fill
+          sizes="40px"
+          className="dk-logo-light-only object-contain"
           priority
         />
       </span>
