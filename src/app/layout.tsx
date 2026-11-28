@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { WorkspaceUIProvider } from "@/components/layout/WorkspaceUIProvider";
 import { NavigationBar } from "@/components/navigation/NavigationBar";
+import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { RecruiterQuickView } from "@/components/sections/RecruiterQuickView";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { PROFILE } from "@/config/portfolio";
@@ -45,6 +46,12 @@ export const metadata: Metadata = {
     "Explore the portfolio of Dhanush Kumar B, a Computer Science and Engineering student specializing in Java, Data Structures and Algorithms, full-stack development, and AI-powered applications.",
   alternates: {
     canonical: "/",
+  },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "DK Portfolio",
   },
   openGraph: {
     type: "website",
@@ -150,6 +157,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <RecruiterQuickView />
+            <ServiceWorkerRegister />
           </WorkspaceUIProvider>
         </ThemeProvider>
       </body>

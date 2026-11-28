@@ -120,7 +120,7 @@ export function SkillsShowcase() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div className="flex flex-wrap justify-end gap-1">

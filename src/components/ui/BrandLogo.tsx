@@ -10,19 +10,19 @@ interface BrandLogoProps {
 
 export function BrandLogo({ href = "/", showText = true, className }: BrandLogoProps) {
   const inner = (
-    <span className={cn("inline-flex items-center gap-2.5 group", className)}>
-      <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--border)] bg-[#ECE8DC] transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--primary)] group-hover:shadow-[0_0_16px_rgba(206,18,18,0.28)]">
+    <span className={cn("inline-flex items-center gap-3 group py-1", className)}>
+      <span className="nav-icon-shake-target relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#ECE8DC] transition-transform duration-300 group-hover:scale-105">
         <Image
           src="/images/branding/dk-logo.jpg"
           alt="DK Brand Logo"
           fill
-          sizes="36px"
+          sizes="40px"
           className="object-cover"
           priority
         />
       </span>
       {showText && (
-        <span className="font-display whitespace-nowrap text-xs font-bold tracking-tight text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--primary)] xl:text-sm">
+        <span className="font-display whitespace-nowrap text-sm font-bold tracking-tight text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--primary)] xl:text-base">
           DHANUSH KUMAR B
         </span>
       )}
@@ -34,7 +34,7 @@ export function BrandLogo({ href = "/", showText = true, className }: BrandLogoP
     <Link
       href={href}
       aria-label="Dhanush Kumar B — Portfolio Home"
-      className="inline-flex rounded-md transition-transform duration-200 focus-visible:outline-none"
+      className="inline-flex items-center rounded-md focus-visible:outline-none"
     >
       {inner}
     </Link>

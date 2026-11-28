@@ -17,10 +17,7 @@ export function HighlightsBento() {
   };
 
   return (
-    <section
-      aria-label="Verified career highlights"
-      className="border-b border-[var(--border)] py-12 sm:py-16"
-    >
+    <section aria-label="Verified career highlights" className="py-12 sm:py-16">
       <Container>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
@@ -39,7 +36,7 @@ export function HighlightsBento() {
             const cardContent = (
               <div className="surface-card group relative flex h-full flex-col justify-between rounded-xl p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--primary)]/60">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <Badge tone="neutral">{metric.sourceNote}</Badge>

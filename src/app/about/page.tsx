@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-[var(--border)] py-14 sm:py-18">
+      <section className="py-12 sm:py-16">
         <Container>
           <div className="mb-10 text-center">
             <Badge tone="crimson">About // {PROFILE.monogram}</Badge>
@@ -47,10 +47,7 @@ export default function AboutPage() {
 
       <AboutSection />
 
-      <Section
-        labelledBy="philosophy-heading"
-        className="border-t border-[var(--border)]"
-      >
+      <Section labelledBy="philosophy-heading">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-4">

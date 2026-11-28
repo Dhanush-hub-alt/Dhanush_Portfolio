@@ -9,6 +9,8 @@ const cspHeader = [
   "img-src 'self' data: blob: https://avatars.githubusercontent.com",
   "font-src 'self' data:",
   "connect-src 'self' https://api.github.com",
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "frame-src 'self' blob:",
   "object-src 'self' blob:",
   "base-uri 'self'",

@@ -55,7 +55,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "mb-10 flex flex-col items-center border-b border-[var(--border)] pb-6 text-center",
+        "mb-10 flex flex-col items-center pb-2 text-center",
         className
       )}
     >

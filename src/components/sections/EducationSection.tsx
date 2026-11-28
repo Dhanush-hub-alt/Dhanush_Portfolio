@@ -9,7 +9,7 @@ export function EducationSection({ showHeading = true }: { showHeading?: boolean
     <Section id="education" labelledBy={showHeading ? "education-heading" : undefined}>
       <Container>
         {showHeading && (
-          <div className="mb-10 border-b border-[var(--border)] pb-5 text-center">
+          <div className="mb-10 pb-2 text-center">
             <h2
               id="education-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl"
@@ -31,7 +31,7 @@ export function EducationSection({ showHeading = true }: { showHeading?: boolean
                     </span>
                   </div>
                   <div className="mt-4 flex items-start gap-3">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                       <GraduationCap className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>

@@ -20,7 +20,7 @@ export function Footer() {
       <footer className="border-t border-[var(--border)] bg-[var(--background)]">
         <Container className="py-6">
           <p className="text-center text-xs text-[var(--muted-foreground)]">
-            © 2026 Dhanush Kumar B. All verified content grounded in resume records.
+            © 2026 Dhanush Kumar Boopathi.
           </p>
         </Container>
       </footer>
@@ -29,7 +29,15 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--background)]">
-      <Container className="py-14">
+      {/* Mobile & Tablet compact footer */}
+      <Container className="py-6 lg:hidden">
+        <p className="text-center text-xs text-[var(--muted-foreground)]">
+          © 2026 Dhanush Kumar Boopathi.
+        </p>
+      </Container>
+
+      {/* Desktop full footer */}
+      <Container className="hidden py-14 lg:block">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-4">
             <BrandLogo />
@@ -53,7 +61,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-3 gap-8 lg:col-span-8">
             <div>
               <h3 className="font-mono-tech mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                 Navigation
@@ -102,7 +110,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 flex flex-col justify-between gap-6">
+            <div className="flex flex-col justify-between gap-6">
               <div>
                 <h3 className="font-mono-tech mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                   Appearance
@@ -116,11 +124,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted-foreground)] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Dhanush Kumar B. All verified content grounded in resume records.</p>
-          <p className="font-mono-tech tracking-wide text-[var(--foreground)]">
-            Designed with purpose. Developed with passion.
-          </p>
+        <div className="mt-12 border-t border-[var(--border)] pt-6 text-center text-xs text-[var(--muted-foreground)]">
+          <p>© 2026 Dhanush Kumar Boopathi.</p>
         </div>
       </Container>
     </footer>

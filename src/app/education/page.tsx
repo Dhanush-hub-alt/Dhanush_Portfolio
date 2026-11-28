@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function EducationPage() {
   return (
     <>
-      <section className="border-b border-[var(--border)] py-14 sm:py-18">
+      <section className="py-12 sm:py-16">
         <Container className="text-center">
           <Badge tone="crimson">Academic Timeline</Badge>
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">

@@ -25,10 +25,9 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
         className
       )}
     >
-      <Icon
-        className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12"
-        aria-hidden="true"
-      />
+      <span className="nav-icon-shake-target">
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
     </button>
   );
 }

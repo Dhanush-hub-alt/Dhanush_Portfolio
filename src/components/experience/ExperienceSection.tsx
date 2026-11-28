@@ -1,31 +1,32 @@
-import { ArrowRight, BookOpen, Briefcase } from "lucide-react";
+import { BookOpen, Briefcase } from "lucide-react";
 import { MotionReveal } from "@/components/animations/MotionPrimitives";
-import { Badge, ButtonLink } from "@/components/ui/Button";
-import { Container, Section, SectionHeading } from "@/components/ui/Section";
+import { Badge } from "@/components/ui/Button";
+import { Container, Section } from "@/components/ui/Section";
 import { ENGINEERING_JOURNEY, INTERNSHIPS, TRAININGS } from "@/data/experience";
 
-export function ExperienceSection({ showFullJourney = false }: { showFullJourney?: boolean }) {
+export function ExperienceSection({
+  showHeading = true,
+  showFullJourney = false,
+}: {
+  showHeading?: boolean;
+  showFullJourney?: boolean;
+}) {
   return (
     <Section
       id="experience"
-      labelledBy="experience-heading"
-      className="border-y border-[var(--border)]"
+      labelledBy={showHeading ? "experience-heading" : undefined}
     >
       <Container>
-        <SectionHeading
-          eyebrow="05 / INTERNSHIPS & TRAINING"
-          title="Learning through experience."
-          headingId="experience-heading"
-          description="Industry internships are kept distinct from technical training attendance, strictly grounded in my resume."
-          action={
-            !showFullJourney && (
-              <ButtonLink href="/experience" variant="outline" size="sm">
-                <span>Full Experience & Journey</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </ButtonLink>
-            )
-          }
-        />
+        {showHeading && (
+          <div className="mb-10 pb-2 text-center">
+            <h2
+              id="experience-heading"
+              className="font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl"
+            >
+              Experience & Training
+            </h2>
+          </div>
+        )}
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Internships */}
@@ -112,7 +113,7 @@ export function ExperienceSection({ showFullJourney = false }: { showFullJourney
               </h3>
             </div>
             <ol className="relative mx-auto max-w-3xl space-y-4 border-l border-[var(--border)] pl-6">
-              {ENGINEERING_JOURNEY.map((item) => (
+              {ENGINEERING_JOURNEY.filter((item) => item.kind !== "Education").map((item) => (
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"

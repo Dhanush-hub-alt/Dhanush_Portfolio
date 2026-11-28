@@ -133,7 +133,7 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
     <Section id="contact" labelledBy={showHeading ? "contact-heading" : undefined}>
       <Container>
         {showHeading && (
-          <div className="mb-10 border-b border-[var(--border)] pb-5 text-center">
+          <div className="mb-10 pb-2 text-center">
             <h2
               id="contact-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl"

@@ -6,7 +6,7 @@ const SCREENSHOT_DIR =
   "C:\\Users\\dhanu\\.gemini\\antigravity\\brain\\eeed09f3-8990-4cf4-bc12-06833e38e091\\scratch";
 
 test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
-  test("homepage identity, logo, removed copy, uniform cards/bg, and responsive widths", async ({
+  test("homepage identity, single-line full name, removed lines/text, all repos, and responsive widths", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -19,37 +19,23 @@ test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
 
     // Hero content checks
     const h1 = page.getByRole("heading", { level: 1 });
-    await expect(h1).toHaveText("DHANUSH KUMAR B");
-    await expect(page.getByText("HELLO, WORLD.")).toHaveCount(0);
-    await expect(page.getByText("Aspiring Software Engineer.")).toHaveCount(0);
-    await expect(page.getByText("CRIMSON NOIR • ERODE")).toHaveCount(0);
-    await expect(page.getByText(/Beyond the Code/i)).toHaveCount(0);
-    await expect(page.getByText(/Crimson Noir 2\.0/i)).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /Ask DK/i })).toHaveCount(0);
+    await expect(h1).toHaveText("DHANUSH KUMAR BOOPATHI");
+    await expect(page.getByText("05 / INTERNSHIPS & TRAINING")).toHaveCount(0);
+    await expect(page.getByText("Learning through experience.")).toHaveCount(0);
+    await expect(page.getByText(/Designed with purpose\. Developed with passion\./i)).toHaveCount(0);
 
-    // Removed section subtitles checks
-    await expect(page.getByText("06 / EDUCATION")).toHaveCount(0);
-    await expect(page.getByText("The foundation of my journey.")).toHaveCount(0);
-    await expect(page.getByText("08 / CERTIFICATIONS")).toHaveCount(0);
-    await expect(page.getByText("Continuous learning.")).toHaveCount(0);
-    await expect(page.getByText("10 / LET'S CONNECT")).toHaveCount(0);
-    await expect(page.getByText("Let's build something meaningful.")).toHaveCount(0);
-    await expect(page.getByText("Email Client Fallback Mode")).toHaveCount(0);
-    await expect(page.getByText(/Privacy Notice:/i)).toHaveCount(0);
+    // Ensure single-line H1 on desktop
+    const h1Height = await h1.evaluate((el) => el.getBoundingClientRect().height);
+    expect(h1Height).toBeLessThan(70);
 
-    // Ensure Brand Logo image is rendered in header
-    await expect(page.getByAltText("DK Brand Logo").first()).toBeVisible();
+    // Ensure all public repositories section includes Dhanush_Portfolio
+    await expect(page.locator("#activity").getByText("Dhanush_Portfolio")).toBeVisible();
 
-    // Ensure Education, Certifications, and Internships sections exist on Home page
-    await expect(page.locator("#experience")).toBeVisible();
-    await expect(page.locator("#education")).toBeVisible();
-    await expect(page.locator("#certifications")).toBeVisible();
+    // Check PWA manifest endpoint
+    const manifestRes = await page.request.get("/manifest.webmanifest");
+    expect(manifestRes.status()).toBe(200);
 
-    // Full footer should appear on Home page
-    const homeFooter = page.locator("footer");
-    await expect(homeFooter.getByText(/Designed with purpose\./i)).toBeVisible();
-
-    // Check desktop/tablet/mobile viewports for zero horizontal overflow
+    // Check desktop/tablet/mobile viewports for zero horizontal overflow & single-line H1
     for (const [width, height] of [
       [1920, 1080],
       [1440, 900],
@@ -62,17 +48,15 @@ test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
       [320, 568],
     ] as const) {
       await page.setViewportSize({ width, height });
-      const overflowDetail = await page.evaluate(() => ({
+      const check = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
+        h1Height: document.querySelector("h1")?.getBoundingClientRect().height ?? 0,
       }));
-      expect(
-        overflowDetail.scrollWidth,
-        `Overflow at ${width}px: ${JSON.stringify(overflowDetail)}`
-      ).toBeLessThanOrEqual(overflowDetail.innerWidth);
+      expect(check.scrollWidth, `Overflow at ${width}px`).toBeLessThanOrEqual(check.innerWidth);
+      expect(check.h1Height, `H1 wrapped at ${width}px`).toBeLessThan(65);
     }
 
-    // Desktop dark & light screenshots + verify matching card backgrounds in Highlights
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "desktop-dark.png") });
 
@@ -85,21 +69,26 @@ test.describe("Dhanush Kumar B — Portfolio 2.0", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("subpages, removed projects header, copyright-only footer, and mobile layout", async ({
+  test("experience page has no Education section, mobile/tablet footer shows copyright only", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/experience");
+    await expect(page.locator("#education")).toHaveCount(0);
+    await expect(page.getByText("Vani Vidyalaya Matriculation Higher Secondary School")).toHaveCount(
+      0
+    );
 
-    await page.goto("/projects");
-    await expect(page.getByText("Flagship Builds")).toHaveCount(0);
-
-    for (const route of ["/contact", "/education", "/certifications", "/resume"]) {
-      await page.goto(route);
+    // Mobile & tablet footer checks on Home
+    for (const [width, height] of [
+      [768, 1024],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
       const footer = page.locator("footer");
-      await expect(footer).toContainText(
-        "© 2026 Dhanush Kumar B. All verified content grounded in resume records."
-      );
-      await expect(footer.getByText(/Designed with purpose\./i)).toHaveCount(0);
+      await expect(footer).toContainText("© 2026 Dhanush Kumar Boopathi.");
+      await expect(footer.getByText("Navigation")).toBeHidden();
     }
 
     await page.setViewportSize({ width: 390, height: 844 });

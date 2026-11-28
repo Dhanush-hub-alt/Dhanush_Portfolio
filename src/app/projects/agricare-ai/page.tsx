@@ -21,7 +21,7 @@ export default function AgriCareCaseStudyPage() {
 
   return (
     <article>
-      <header className="border-b border-[var(--border)] py-12 sm:py-18">
+      <header className="py-12 sm:py-16">
         <Container>
           <div className="mb-6 flex justify-center">
             <ButtonLink href="/projects" variant="ghost" size="sm">

@@ -23,11 +23,10 @@ export function CertificationsSection({ showHeading = true }: { showHeading?: bo
     <Section
       id="certifications"
       labelledBy={showHeading ? "certifications-heading" : undefined}
-      className="border-t border-[var(--border)]"
     >
       <Container>
         {showHeading && (
-          <div className="mb-10 border-b border-[var(--border)] pb-5 text-center">
+          <div className="mb-10 pb-2 text-center">
             <h2
               id="certifications-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl"

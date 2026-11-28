@@ -13,7 +13,7 @@ export function ResumeViewer() {
     <div className="space-y-6">
       <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-xl p-4 sm:p-5">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
             <FileText className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>

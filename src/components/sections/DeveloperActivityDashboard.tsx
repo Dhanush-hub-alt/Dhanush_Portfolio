@@ -66,7 +66,6 @@ export function DeveloperActivityDashboard() {
     <Section
       id="activity"
       labelledBy="activity-heading"
-      className="border-t border-[var(--border)]"
     >
       <Container>
         <SectionHeading
@@ -191,125 +190,125 @@ export function DeveloperActivityDashboard() {
                   <LoadingSkeleton className="h-28 w-full" />
                 </div>
               </div>
-            ) : data?.status !== "live" ? (
-              <ErrorState
-                title="Live GitHub metrics currently unavailable"
-                description={
-                  data?.errorMessage ??
-                  "GitHub API did not return live repository data right now. You can visit the GitHub profile directly."
-                }
-                action={
-                  <a
-                    href={`https://github.com/${PROFILE.githubUsername}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-3.5 py-2 text-xs font-medium text-[var(--primary-foreground)] hover:bg-[var(--hover)]"
-                  >
-                    <span>Open github.com/{PROFILE.githubUsername}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                }
-              />
             ) : (
               <>
+                {data?.status !== "live" && (
+                  <ErrorState
+                    title="Live GitHub metrics temporarily unavailable"
+                    description={
+                      data?.errorMessage ??
+                      "Displaying verified public repository links while live GitHub metrics are unavailable."
+                    }
+                  />
+                )}
+
                 {/* Language Distribution */}
-                <div className="surface-card rounded-xl p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
-                      Public Repository Language Distribution
-                    </h3>
-                    <span className="font-mono-tech text-[11px] text-[var(--muted-foreground)]">
-                      Updated {new Date(data.fetchedAt).toLocaleDateString()}
-                    </span>
-                  </div>
-
-                  {data.languageDistribution.length > 0 ? (
-                    <div className="mt-4 space-y-3">
-                      <div className="flex h-3 w-full overflow-hidden rounded-full bg-[var(--muted)]">
-                        {data.languageDistribution.map((item, idx) => (
-                          <div
-                            key={item.language}
-                            style={{
-                              width: `${Math.max(item.percentage, 4)}%`,
-                              opacity: 1 - idx * 0.14,
-                            }}
-                            className="h-full bg-[var(--primary)] first:rounded-l-full last:rounded-r-full"
-                            title={`${item.language}: ${item.repoCount} repos (${item.percentage}%)`}
-                          />
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap gap-3">
-                        {data.languageDistribution.map((item) => (
-                          <div
-                            key={item.language}
-                            className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--foreground)]"
-                          >
-                            <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
-                            <span>{item.language}</span>
-                            <span className="text-[var(--muted-foreground)]">
-                              ({item.repoCount} • {item.percentage}%)
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+                {data?.status === "live" && (
+                  <div className="surface-card rounded-xl p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
+                        Public Repository Language Distribution
+                      </h3>
+                      <span className="font-mono-tech text-[11px] text-[var(--muted-foreground)]">
+                        Updated {new Date(data.fetchedAt).toLocaleDateString()}
+                      </span>
                     </div>
-                  ) : (
-                    <p className="mt-3 text-xs text-[var(--muted-foreground)]">
-                      No primary language metadata detected across public non-fork repositories.
+
+                    {data.languageDistribution.length > 0 ? (
+                      <div className="mt-4 space-y-3">
+                        <div className="flex h-3 w-full overflow-hidden rounded-full bg-[var(--muted)]">
+                          {data.languageDistribution.map((item, idx) => (
+                            <div
+                              key={item.language}
+                              style={{
+                                width: `${Math.max(item.percentage, 4)}%`,
+                                opacity: 1 - idx * 0.14,
+                              }}
+                              className="h-full bg-[var(--primary)] first:rounded-l-full last:rounded-r-full"
+                              title={`${item.language}: ${item.repoCount} repos (${item.percentage}%)`}
+                            />
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                          {data.languageDistribution.map((item) => (
+                            <div
+                              key={item.language}
+                              className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[var(--foreground)]"
+                            >
+                              <span className="h-2 w-2 rounded-full bg-[var(--primary)]" />
+                              <span>{item.language}</span>
+                              <span className="text-[var(--muted-foreground)]">
+                                ({item.repoCount} • {item.percentage}%)
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-3 text-xs text-[var(--muted-foreground)]">
+                        No primary language metadata detected across public non-fork repositories.
+                      </p>
+                    )}
+
+                    <p className="mt-4 pt-3 text-[11px] text-[var(--muted-foreground)]">
+                      Methodology: {data.methodology}
                     </p>
-                  )}
+                  </div>
+                )}
 
-                  <p className="mt-4 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--muted-foreground)]">
-                    Methodology: {data.methodology}
-                  </p>
-                </div>
-
-                {/* Repositories List */}
-                {data.repos.length === 0 ? (
+                {/* All Repositories List */}
+                {!data || data.repos.length === 0 ? (
                   <EmptyState
                     title="No public non-fork repositories found"
                     description="Public repositories owned by Dhanush-hub-alt will appear here once published."
                   />
                 ) : (
-                  <div className="grid gap-3.5 sm:grid-cols-2">
-                    {data.repos.map((repo) => (
-                      <a
-                        key={repo.id}
-                        href={repo.htmlUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="surface-card group flex flex-col justify-between rounded-xl p-4 transition-colors hover:border-[var(--primary)]"
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-display text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
-                              {repo.name}
-                            </h4>
-                            <ExternalLink
-                              className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]"
-                              aria-hidden="true"
-                            />
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display text-base font-semibold text-[var(--foreground)]">
+                        All Public Repositories ({data.repos.length})
+                      </h3>
+                    </div>
+                    <div className="grid gap-3.5 sm:grid-cols-2">
+                      {data.repos.map((repo) => (
+                        <a
+                          key={repo.id}
+                          href={repo.htmlUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="surface-card group flex flex-col justify-between rounded-xl p-4 transition-colors hover:border-[var(--primary)]"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <h4 className="font-display text-base font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)]">
+                                {repo.name}
+                              </h4>
+                              <ExternalLink
+                                className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <p className="mt-1.5 line-clamp-2 text-xs text-[var(--muted-foreground)]">
+                              {repo.description || "Public repository on GitHub."}
+                            </p>
                           </div>
-                          <p className="mt-1.5 line-clamp-2 text-xs text-[var(--muted-foreground)]">
-                            {repo.description || "Public repository on GitHub."}
-                          </p>
-                        </div>
 
-                        <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[var(--muted-foreground)]">
-                          <span>{repo.language ?? "Repository"}</span>
-                          <span className="inline-flex items-center gap-3">
-                            <span className="inline-flex items-center gap-1">
-                              <Star className="h-3 w-3" aria-hidden="true" />
-                              {repo.stargazersCount}
+                          <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[var(--muted-foreground)]">
+                            <span>{repo.language ?? "Repository"}</span>
+                            <span className="inline-flex items-center gap-3">
+                              <span className="inline-flex items-center gap-1">
+                                <Star className="h-3 w-3" aria-hidden="true" />
+                                {repo.stargazersCount}
+                              </span>
+                              <span className="inline-flex items-center gap-1">
+                                <GitFork className="h-3 w-3" aria-hidden="true" />
+                                {repo.forksCount}
+                              </span>
                             </span>
-                            <span className="inline-flex items-center gap-1">
-                              <GitFork className="h-3 w-3" aria-hidden="true" />
-                              {repo.forksCount}
-                            </span>
-                          </span>
-                        </div>
-                      </a>
-                    ))}
+                          </div>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
               </>

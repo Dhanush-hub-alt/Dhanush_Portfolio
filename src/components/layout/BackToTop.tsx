@@ -22,7 +22,7 @@ export function BackToTop({ className }: { className?: string }) {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--foreground)] shadow-[var(--shadow-md)] transition-all hover:border-[var(--primary)] hover:text-[var(--accent)] cursor-pointer",
+        "inline-flex h-10 w-10 items-center justify-center rounded-md border-0 bg-[var(--surface-elevated)] text-[var(--foreground)] shadow-[var(--shadow-md)] transition-all hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] cursor-pointer",
         className
       )}
     >

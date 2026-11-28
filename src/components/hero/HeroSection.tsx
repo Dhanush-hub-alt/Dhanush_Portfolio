@@ -49,7 +49,7 @@ export function HeroSection() {
     <section
       id="introduction"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-[var(--border)] pt-6 pb-14 sm:pt-10 sm:pb-18"
+      className="relative overflow-hidden pt-6 pb-14 sm:pt-10 sm:pb-18"
     >
       {/* Subtle Crimson Radial Illumination */}
       <div
@@ -59,13 +59,13 @@ export function HeroSection() {
       />
 
       <Container className="relative">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Portrait positioned higher up on both mobile (first) and desktop (top-aligned right column) */}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Portrait: centered on right side on desktop and slightly lower than top edge */}
           <motion.div
             initial={prefersReducedMotion ? false : { y: 8 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.35 }}
-            className="order-first lg:order-last lg:col-span-5 lg:pt-2"
+            className="order-first flex justify-center lg:order-last lg:col-span-5 lg:pt-8"
           >
             <ProfilePortrait priority variant="hero" />
           </motion.div>
@@ -93,9 +93,9 @@ export function HeroSection() {
               <h1
                 id="hero-heading"
                 className="font-display whitespace-nowrap font-bold uppercase tracking-tight text-[var(--foreground)]"
-                style={{ fontSize: "clamp(1.55rem, 3.85vw, 3.15rem)", lineHeight: 1.05 }}
+                style={{ fontSize: "clamp(1.12rem, 3.05vw, 2.6rem)", lineHeight: 1.08 }}
               >
-                DHANUSH <span className="text-[var(--primary)]">KUMAR B</span>
+                DHANUSH KUMAR <span className="text-[var(--primary)]">BOOPATHI</span>
               </h1>
               <p className="font-display mt-3 text-lg font-medium tracking-tight text-[var(--foreground)] sm:text-xl">
                 {PROFILE.status}.
